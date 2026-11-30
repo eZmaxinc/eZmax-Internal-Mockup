@@ -83,9 +83,18 @@ Un titre hors des composants qui ont déjà le leur (`ez-page-header`, `ez-page-
 ### `ez-btn`
 - `label` ou slot, `icon`, `icon-right`
 - `variant`: `positive` (vert: l'action principale d'une page) · `primary` (ardoise: l'action d'une zone, un seul par zone) · `secondary` (défaut) · `flat` (faible emphase, actions de carte) · `danger` (destructif, en contour rouge)
+- `outline`: le contour et le libellé dans la couleur de la variante, sans fond: une seconde action du même sens à côté d'un bouton plein (« Enregistrer le brouillon » à côté d'« Envoyer »)
 - `pill`: bouts arrondis et libellé en majuscules, pour les actions d'un en-tête de page
+- `as` + `href`: la même allure sur un autre élément, un lien (`as="a"`, `as="router-link"`)
 - `size`: `md` · `sm`; `loading`, `disabled`, `block`, `type`
 - Bouton icône seule: `aria-label` obligatoire
+
+### `ez-btn-dropdown` > `ez-menu-action-item`
+Un bouton qui ouvre un menu d'actions, celui de la prod (promu depuis la tâche du bouton à menu déroulant, v001). Pour regrouper des actions secondaires sans charger l'écran; une seule action: un `ez-btn`.
+- `ez-btn-dropdown`: `label`, `icon`, et l'allure d'`ez-btn` (`variant`, `outline`, `pill`, `size`, `disabled`); `align`: `left` · `right` (le bord du bouton où s'aligne le menu); `menu-label`; slot `default` (les actions)
+- `split`: deux moitiés, le libellé fait l'action principale (émet `click`), le chevron ouvre les autres; se combine avec `pill` (« Envoyer » | « Envoyer plus tard », « M'envoyer un test »)
+- `ez-menu-action-item`: `label`, `icon`, `separator` (un trait au-dessus: un nouveau groupe), `danger` (en rouge, en dernier), `active` (le choix courant d'un menu qui choisit une valeur), `disabled`, `as` (un lien); émet `click`
+- Clavier: flèche vers le bas ouvre le menu, flèches pour naviguer, Échap le ferme et rend le focus au bouton
 
 ### `ez-badge`
 - `label` ou slot, `tone`: `neutral info success warning danger action`, `dot`, `solid` (plein, pour un tableau), `outline` (sans fond, le contour seul: un fait secondaire à côté d'un statut, des compteurs)
@@ -146,6 +155,7 @@ Réduit un contenu long sur téléphone (moins de 640 px): il garde le haut, fon
 - `v-model`, `title` (requis), `width`, `persistent`; slots `default`, `#actions`
 - L'allure de la prod: l'en-tête (titre, croix) et le pied (actions) sur une bande grise, séparés du corps blanc par un trait; coins `radius-xl`.
 - Se téléporte dans `body`. Sous 1024 px (téléphone, tablette), il monte du bas de l'écran, sur toute la largeur; `width` ne compte qu'au-dessus. Actions: annuler en `flat`, confirmer en `primary` (ou `danger`).
+
 
 ## Composants métier
 
@@ -229,6 +239,26 @@ Slots: `défaut`
 | `href` | `string` |  | With as="a": where the link goes |
 
 Slots: `défaut`
+
+#### `ez-btn-dropdown`
+
+| Prop | Type | Défaut | |
+|---|---|---|---|
+| `label` | `string` |  |  |
+| `icon` | `IconName` |  |  |
+| `variant` | `positive` `primary` `secondary` `flat` `danger` | `'secondary'` | The trigger's look: the variants of ez-btn |
+| `outline` | `boolean` |  |  |
+| `pill` | `boolean` |  | Rounded ends and uppercase label: the actions of a page header (production's `rounded`) |
+| `size` | `md` `sm` | `'md'` |  |
+| `disabled` | `boolean` |  |  |
+| `align` | `left` `right` | `'left'` | Which edge of the trigger the menu lines up with (production's menu-anchor / menu-self) |
+| `split` | `boolean` |  | Two buttons side by side: the label does the main action (emits click), the chevron opens the menu (production's `split`) |
+| `menu-label` | `string` |  | Names the menu, and the chevron of a split button (« Plus d'actions » by default) |
+| `as` | `string` | `'span'` | Renders as another element (`li`, `div`) |
+
+Slots: `défaut`
+
+Émet: `click`, `open`, `close`
 
 #### `ez-card`
 
@@ -347,6 +377,24 @@ Slots: `défaut`
 | `composition` * | `TLayoutCompositionDefinition<T>` |  | The definition: defineLayoutComposition((t) => [...sections], options) |
 | `debug` | `boolean` | `undefined` | Outlines every grid and labels every column |
 | `as` | `string` | `'div'` | Renders as another element |
+
+#### `ez-menu-action-item`
+
+production's ez-menu-action-item, one action of a menu (ez-btn-dropdown), with its icon
+
+| Prop | Type | Défaut | |
+|---|---|---|---|
+| `label` | `string` |  |  |
+| `icon` | `IconName` |  |  |
+| `separator` | `boolean` |  | A line above: starts a new group of actions |
+| `danger` | `boolean` |  | A destructive action, in red |
+| `active` | `boolean` |  | The current choice of a menu that picks a value (a check on the right) |
+| `disabled` | `boolean` |  |  |
+| `as` | `string \| object` | `'div'` | Renders as another element (`a`, `router-link`) |
+
+Slots: `défaut`
+
+Émet: `click`
 
 #### `ez-message-important`
 

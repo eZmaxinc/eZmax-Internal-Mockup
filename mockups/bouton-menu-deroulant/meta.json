@@ -1,8 +1,8 @@
 {
    "title": "Bouton à menu déroulant",
    "goodday": null,
-   "status": "draft",
-   "chosen": null,
+   "status": "chosen",
+   "chosen": "v001",
    "chrome": "app",
    "owner": "Mikhaël Aubut",
    "tags": [],

@@ -2,6 +2,7 @@
 import EzAppShell from './components/app-shell/ez-app-shell.vue'
 import EzBadge from './components/badge/ez-badge.vue'
 import EzBtn from './components/btn/ez-btn.vue'
+import EzBtnDropdown from './components/btn-dropdown/ez-btn-dropdown.vue'
 import EzCard from './components/card/ez-card.vue'
 import EzDialog from './components/dialog/ez-dialog.vue'
 import EzDot from './components/dot/ez-dot.vue'
@@ -13,6 +14,7 @@ import EzInfo from './components/info/ez-info.vue'
 import EzLayout from './components/layout/ez-layout.vue'
 import EzLayoutCol from './components/layout/ez-layout-col.vue'
 import EzLayoutComposition from './components/layout/ez-layout-composition.vue'
+import EzMenuActionItem from './components/menu-action-item/ez-menu-action-item.vue'
 import EzMessageImportant from './components/message-important/ez-message-important.vue'
 import EzPage from './components/page/ez-page.vue'
 import EzPageContent from './components/page/ez-page-content.vue'
@@ -29,6 +31,7 @@ export const components = {
    EzAppShell,
    EzBadge,
    EzBtn,
+   EzBtnDropdown,
    EzCard,
    EzDialog,
    EzDot,
@@ -40,6 +43,7 @@ export const components = {
    EzLayout,
    EzLayoutCol,
    EzLayoutComposition,
+   EzMenuActionItem,
    EzMessageImportant,
    EzPage,
    EzPageContent,
@@ -58,6 +62,7 @@ declare module 'vue' {
       EzAppShell: typeof EzAppShell
       EzBadge: typeof EzBadge
       EzBtn: typeof EzBtn
+      EzBtnDropdown: typeof EzBtnDropdown
       EzCard: typeof EzCard
       EzDialog: typeof EzDialog
       EzDot: typeof EzDot
@@ -69,6 +74,7 @@ declare module 'vue' {
       EzLayout: typeof EzLayout
       EzLayoutCol: typeof EzLayoutCol
       EzLayoutComposition: typeof EzLayoutComposition
+      EzMenuActionItem: typeof EzMenuActionItem
       EzMessageImportant: typeof EzMessageImportant
       EzPage: typeof EzPage
       EzPageContent: typeof EzPageContent

@@ -277,6 +277,149 @@
          ]
       },
       {
+         "tag": "ez-btn-dropdown",
+         "name": "EzBtnDropdown",
+         "tier": "primitive",
+         "file": "blueprint/ez/components/btn-dropdown/ez-btn-dropdown.vue",
+         "description": null,
+         "props": [
+            {
+               "name": "label",
+               "attr": "label",
+               "type": "string",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": null
+            },
+            {
+               "name": "icon",
+               "attr": "icon",
+               "type": "IconName",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": null
+            },
+            {
+               "name": "variant",
+               "attr": "variant",
+               "type": "'positive' | 'primary' | 'secondary' | 'flat' | 'danger'",
+               "required": false,
+               "values": [
+                  "positive",
+                  "primary",
+                  "secondary",
+                  "flat",
+                  "danger"
+               ],
+               "default": "'secondary'",
+               "doc": "The trigger's look: the variants of ez-btn"
+            },
+            {
+               "name": "outline",
+               "attr": "outline",
+               "type": "boolean",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": null
+            },
+            {
+               "name": "pill",
+               "attr": "pill",
+               "type": "boolean",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": "Rounded ends and uppercase label: the actions of a page header (production's `rounded`)"
+            },
+            {
+               "name": "size",
+               "attr": "size",
+               "type": "'md' | 'sm'",
+               "required": false,
+               "values": [
+                  "md",
+                  "sm"
+               ],
+               "default": "'md'",
+               "doc": null
+            },
+            {
+               "name": "disabled",
+               "attr": "disabled",
+               "type": "boolean",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": null
+            },
+            {
+               "name": "align",
+               "attr": "align",
+               "type": "'left' | 'right'",
+               "required": false,
+               "values": [
+                  "left",
+                  "right"
+               ],
+               "default": "'left'",
+               "doc": "Which edge of the trigger the menu lines up with (production's menu-anchor / menu-self)"
+            },
+            {
+               "name": "split",
+               "attr": "split",
+               "type": "boolean",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": "Two buttons side by side: the label does the main action (emits click), the chevron opens the menu (production's `split`)"
+            },
+            {
+               "name": "menuLabel",
+               "attr": "menu-label",
+               "type": "string",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": "Names the menu, and the chevron of a split button (« Plus d'actions » by default)"
+            },
+            {
+               "name": "as",
+               "attr": "as",
+               "type": "string",
+               "required": false,
+               "values": null,
+               "default": "'span'",
+               "doc": "Renders as another element (`li`, `div`)"
+            }
+         ],
+         "emits": [
+            {
+               "name": "click",
+               "args": "[event: MouseEvent]",
+               "doc": "Split only: the main action"
+            },
+            {
+               "name": "open",
+               "args": "[]",
+               "doc": null
+            },
+            {
+               "name": "close",
+               "args": "[]",
+               "doc": null
+            }
+         ],
+         "slots": [
+            "default"
+         ],
+         "uses": [
+            "ez-btn"
+         ]
+      },
+      {
          "tag": "ez-card",
          "name": "EzCard",
          "tier": "primitive",
@@ -900,6 +1043,91 @@
             "ez-heading",
             "ez-layout",
             "ez-layout-col"
+         ]
+      },
+      {
+         "tag": "ez-menu-action-item",
+         "name": "EzMenuActionItem",
+         "tier": "primitive",
+         "file": "blueprint/ez/components/menu-action-item/ez-menu-action-item.vue",
+         "description": "production's ez-menu-action-item, one action of a menu (ez-btn-dropdown), with its icon",
+         "props": [
+            {
+               "name": "label",
+               "attr": "label",
+               "type": "string",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": null
+            },
+            {
+               "name": "icon",
+               "attr": "icon",
+               "type": "IconName",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": null
+            },
+            {
+               "name": "separator",
+               "attr": "separator",
+               "type": "boolean",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": "A line above: starts a new group of actions"
+            },
+            {
+               "name": "danger",
+               "attr": "danger",
+               "type": "boolean",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": "A destructive action, in red"
+            },
+            {
+               "name": "active",
+               "attr": "active",
+               "type": "boolean",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": "The current choice of a menu that picks a value (a check on the right)"
+            },
+            {
+               "name": "disabled",
+               "attr": "disabled",
+               "type": "boolean",
+               "required": false,
+               "values": null,
+               "default": null,
+               "doc": null
+            },
+            {
+               "name": "as",
+               "attr": "as",
+               "type": "string | object",
+               "required": false,
+               "values": null,
+               "default": "'div'",
+               "doc": "Renders as another element (`a`, `router-link`)"
+            }
+         ],
+         "emits": [
+            {
+               "name": "click",
+               "args": "[event: MouseEvent]",
+               "doc": null
+            }
+         ],
+         "slots": [
+            "default"
+         ],
+         "uses": [
+            "ez-icon"
          ]
       },
       {
