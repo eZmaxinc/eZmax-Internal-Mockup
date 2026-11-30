@@ -71,7 +71,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
    --ez-dialog-top: clamp(2.5rem, 8vh, 4.5rem);
    --ez-dialog-padding: var(--card-padding, var(--space-inset-lg));
    --ez-dialog-surface: var(--color-surface);
-   --ez-dialog-radius: var(--radius-lg);
+   --ez-dialog-radius: var(--radius-xl);
+   --ez-dialog-band-background: var(--color-background);
+   --ez-dialog-band-border: var(--color-border);
+   --ez-dialog-title-color: var(--color-foreground);
    --ez-dialog-shadow: var(--shadow-overlay);
    --ez-dialog-enter-offset: 8px;
 
@@ -102,24 +105,29 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
    border-radius: var(--ez-dialog-radius);
    background: var(--ez-dialog-surface);
    box-shadow: var(--ez-dialog-shadow);
+   overflow: hidden;
 }
 
+/* Header and footer on a grey band, set apart from the body by a line: production's dialogs */
 .ez-dialog__header {
    display: flex;
    align-items: center;
    justify-content: space-between;
    gap: var(--space-inset-sm);
-   padding: var(--space-inset-md) var(--space-inset-md) 0 var(--ez-dialog-padding);
+   padding: var(--space-inset-sm) var(--space-inset-sm) var(--space-inset-sm) var(--ez-dialog-padding);
+   border-bottom: 1px solid var(--ez-dialog-band-border);
+   background: var(--ez-dialog-band-background);
 }
 
 .ez-dialog__title {
    margin: 0;
+   color: var(--ez-dialog-title-color);
    font-size: var(--text-lg);
-   font-weight: 600;
+   font-weight: 500;
 }
 
 .ez-dialog__body {
-   padding: var(--space-inset-md) var(--ez-dialog-padding);
+   padding: var(--ez-dialog-padding);
    overflow-y: auto;
 }
 
@@ -127,7 +135,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
    display: flex;
    justify-content: flex-end;
    gap: var(--space-gap-sm);
-   padding: var(--space-inset-sm) var(--ez-dialog-padding) var(--ez-dialog-padding);
+   padding: var(--space-inset-md) var(--ez-dialog-padding);
+   border-top: 1px solid var(--ez-dialog-band-border);
+   background: var(--ez-dialog-band-background);
 }
 
 .ez-dialog__footer :deep(.ez-btn.ez-btn) {
