@@ -1,0 +1,7 @@
+- Trois modèles fournis, une version chacun: A · Contextuel, axé valeur; B · Aperçu de la fonctionnalité; C · Popover ancré (sans modal).
+- On ne mocke pas l'implémentation de la directive `v-system-configuration-type`.
+- Forfaits (enum `USystemConfigurationType`): eZsign Individuel (5), Basic (4), Pro (6), Entreprise (7), Entreprise par envoi (8); autres EDM (1), Immobilier (2), Multi-compagnies (3).
+- Les noms affichés sont provisoires: dans une constante facile à changer.
+- Une liste de forfaits: le premier de la liste est celui affiché.
+- Interface en français (Québec); tous les textes par la fonction de traduction, interpolation `%{plan}`.
+- Pas de nouvelle librairie UI. Pas d'appel API: le forfait courant est un simple état local.
