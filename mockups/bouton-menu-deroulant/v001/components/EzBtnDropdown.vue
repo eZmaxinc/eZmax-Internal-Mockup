@@ -1,11 +1,26 @@
-<!-- @proposal primitive: production's ez-btn-dropdown (a button that opens a menu of actions); no ez- component opens a menu -->
+<!-- @proposal primitive: production's ez-btn-dropdown (a button that opens a menu of actions, or with split an action and a chevron for the others); no ez- component opens a menu -->
 <template>
-   <component :is="as" ref="theRootRef" class="ez-btn-dropdown">
+   <component :is="as" ref="theRootRef" class="ez-btn-dropdown" :class="{ 'ez-btn-dropdown--split': split, 'ez-btn-dropdown--bordered': isBordered }">
+      <!-- Split: the main action, on its own -->
       <ez-btn
-         ref="theTriggerRef"
+         v-if="split"
+         class="ez-btn-dropdown__main"
          :label="label"
          :icon="icon"
-         icon-right="chevronDown"
+         :variant="variant"
+         :outline="outline"
+         :pill="pill"
+         :size="size"
+         :disabled="disabled"
+         @click="onMainClick"
+      />
+      <ez-btn
+         ref="theTriggerRef"
+         class="ez-btn-dropdown__trigger"
+         :label="split ? undefined : label"
+         :icon="split ? 'chevronDown' : icon"
+         :icon-right="split ? undefined : 'chevronDown'"
+         :aria-label="split ? chevronLabel : undefined"
          :variant="variant"
          :outline="outline"
          :pill="pill"
@@ -27,7 +42,7 @@
                class="ez-btn-dropdown__menu"
                :class="{ 'ez-btn-dropdown__menu--above': theUI.$isAbove }"
                role="menu"
-               :aria-label="label"
+               :aria-label="menuLabel ?? label"
                :style="{ left: `${theUI.$left}px`, top: `${theUI.$top}px`, minWidth: `${theUI.$minWidth}px`, maxHeight: `${theUI.$maxHeight}px` }"
                @click="onMenuClick"
                @keydown="onMenuKeydown"
@@ -40,8 +55,8 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, reactive, useTemplateRef } from 'vue'
-import type { IconName } from '@ez'
+import { computed, nextTick, onBeforeUnmount, reactive, useTemplateRef } from 'vue'
+import { gettext, type IconName } from '@ez'
 // The enhanced ez-btn of this version (outline); once it is promoted, this import goes and the global one is used
 import EzBtn from './EzBtn.vue'
 
@@ -57,6 +72,10 @@ const props = withDefaults(defineProps<{
    disabled?: boolean
    /** Which edge of the trigger the menu lines up with (production's menu-anchor / menu-self) */
    align?: 'left' | 'right'
+   /** Two buttons side by side: the label does the main action (emits click), the chevron opens the menu (production's `split`) */
+   split?: boolean
+   /** Names the menu, and the chevron of a split button (« Plus d'actions » by default) */
+   menuLabel?: string
    /** Renders as another element (`li`, `div`) */
    as?: string
 }>(), {
@@ -67,6 +86,8 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
+   /** Split only: the main action */
+   click: [event: MouseEvent]
    open: []
    close: []
 }>()
@@ -78,6 +99,11 @@ const theRootRef = useTemplateRef<HTMLElement>('theRootRef')
 const theTriggerRef = useTemplateRef<{ $el: HTMLElement }>('theTriggerRef')
 const theMenuRef = useTemplateRef<HTMLElement>('theMenuRef')
 const theUI = reactive({ $isOpen: false, $isAbove: false, $left: 0, $top: 0, $minWidth: 0, $maxHeight: 0 })
+
+const chevronLabel = computed(() => props.menuLabel ?? gettext('Plus d’actions'))
+
+/** The variants drawn with a border: split, the two halves share it instead of a separator line */
+const isBordered = computed(() => props.outline || props.variant === 'secondary' || props.variant === 'danger')
 
 /** Under the trigger, on its left or right edge; above it when the room below is too short. */
 function place() {
@@ -133,6 +159,11 @@ function onToggle() {
    else open()
 }
 
+function onMainClick(event: MouseEvent) {
+   close()
+   emit('click', event)
+}
+
 function onOpenFromKeyboard() {
    if (!theUI.$isOpen) open(true)
 }
@@ -179,6 +210,28 @@ onBeforeUnmount(() => close())
 
 .ez-btn-dropdown :deep(.ez-btn-dropdown__trigger--open > :last-child) {
    transform: rotate(180deg);
+}
+
+/* Split: one shape in two halves, the inner corners squared */
+.ez-btn-dropdown--split {
+   --ez-btn-dropdown-separator: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.ez-btn-dropdown--split :deep(.ez-btn-dropdown__main) {
+   border-top-right-radius: 0;
+   border-bottom-right-radius: 0;
+}
+
+.ez-btn-dropdown--split :deep(.ez-btn-dropdown__trigger) {
+   margin-left: -1px;
+   border-left-color: transparent;
+   border-top-left-radius: 0;
+   border-bottom-left-radius: 0;
+}
+
+/* A filled or flat split has no border to share: a thin line in the label's color separates the halves */
+.ez-btn-dropdown--split:not(.ez-btn-dropdown--bordered) :deep(.ez-btn-dropdown__trigger) {
+   box-shadow: inset 1px 0 0 var(--ez-btn-dropdown-separator);
 }
 
 /* Teleported to the body, out of the root: the menu carries its own variables */

@@ -25,7 +25,7 @@
       <ez-page-content>
          <ez-layout>
             <ez-layout-col :span="{ xs: 12, md: 8 }">
-               <ez-card :title="$gettext('Variantes du déclencheur')" :subtitle="$gettext('Les variantes de ez-btn, pleines puis en contour. Chaque bouton ouvre le même menu.')">
+               <ez-card :title="$gettext('Variantes du déclencheur')" :subtitle="$gettext('Les variantes de ez-btn: pleine, en contour, en pilule, puis divisée (split): le libellé fait l’action, le chevron ouvre le menu.')">
                   <div class="demo-grid || grid gap-4">
                      <div v-for="variant in VARIANTS" :key="variant" class="flex flex-wrap items-center gap-3">
                         <span class="demo-grid__name || text-sm text-foreground-muted">{{ variant }}</span>
@@ -36,6 +36,12 @@
                            <ez-menu-action-item v-for="item in SAMPLE_ITEMS" :key="item.label" v-bind="item" @click="onAction(item.label)" />
                         </ez-btn-dropdown>
                         <ez-btn-dropdown :label="$gettext('Actions')" :variant="variant" pill>
+                           <ez-menu-action-item v-for="item in SAMPLE_ITEMS" :key="item.label" v-bind="item" @click="onAction(item.label)" />
+                        </ez-btn-dropdown>
+                        <ez-btn-dropdown :label="$gettext('Modifier')" :variant="variant" split @click="onAction($gettext('Modifier'))">
+                           <ez-menu-action-item v-for="item in SAMPLE_ITEMS" :key="item.label" v-bind="item" @click="onAction(item.label)" />
+                        </ez-btn-dropdown>
+                        <ez-btn-dropdown v-if="variant !== 'danger'" :label="$gettext('Modifier')" :variant="variant" outline split @click="onAction($gettext('Modifier'))">
                            <ez-menu-action-item v-for="item in SAMPLE_ITEMS" :key="item.label" v-bind="item" @click="onAction(item.label)" />
                         </ez-btn-dropdown>
                      </div>
@@ -54,6 +60,12 @@
                            <ez-menu-action-item v-for="item in SAMPLE_ITEMS" :key="item.label" v-bind="item" @click="onAction(item.label)" />
                         </ez-btn-dropdown>
                         <ez-btn-dropdown :label="$gettext('Désactivé')" disabled />
+                     </div>
+                     <div class="flex flex-wrap items-center gap-3">
+                        <ez-btn-dropdown :label="$gettext('Envoyer')" icon="send" variant="positive" pill split :menu-label="$gettext('Autres envois')" @click="onAction($gettext('Envoyer'))">
+                           <ez-menu-action-item icon="clock" :label="$gettext('Envoyer plus tard')" @click="onAction($gettext('Envoyer plus tard'))" />
+                           <ez-menu-action-item icon="mail" :label="$gettext('M’envoyer un test')" @click="onAction($gettext('M’envoyer un test'))" />
+                        </ez-btn-dropdown>
                      </div>
                      <div class="flex justify-end">
                         <ez-btn-dropdown :label="$gettext('Aligné à droite')" align="right">
