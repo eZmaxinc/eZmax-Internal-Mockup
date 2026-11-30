@@ -222,9 +222,19 @@ onBeforeUnmount(() => close())
 
 .ez-btn-dropdown--split :deep(.ez-btn-dropdown__trigger) {
    margin-left: -1px;
-   border-left-color: transparent;
    border-top-left-radius: 0;
    border-bottom-left-radius: 0;
+}
+
+/* The two borders overlap on the separator: the half under the pointer or the focus comes on top, so its hover fill never hides the line */
+.ez-btn-dropdown--split :deep(.ez-btn-dropdown__main),
+.ez-btn-dropdown--split :deep(.ez-btn-dropdown__trigger) {
+   position: relative;
+}
+
+.ez-btn-dropdown--split :deep(.ez-btn-dropdown__main:is(:hover, :focus-visible)),
+.ez-btn-dropdown--split :deep(.ez-btn-dropdown__trigger:is(:hover, :focus-visible)) {
+   z-index: 1;
 }
 
 /* A filled or flat split has no border to share: a thin line in the label's color separates the halves */
