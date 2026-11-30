@@ -22,16 +22,42 @@
             </ez-page-section>
 
             <ez-page-section id="actions" label="Actions" icon="check">
+               <!-- The retained mockup: mockups/variantes-du-bouton/v001 -->
                <ez-card title="ez-btn" toc-id="actions-btn">
+                  <p class="m-0 mb-2 text-sm text-foreground-muted"><code>variant</code>: une couleur par sens</p>
                   <div class="flex flex-wrap items-center gap-2">
-                     <ez-btn variant="primary" label="Primaire" icon="send" />
-                     <ez-btn label="Secondaire" />
-                     <ez-btn variant="flat" label="Flat" icon="add" />
-                     <ez-btn variant="danger" label="Supprimer" icon="delete" />
+                     <ez-btn v-for="theSample in btnSamples" :key="theSample.variant" :variant="theSample.variant" :icon="theSample.icon" :label="theSample.label" />
+                  </div>
+                  <div class="gallery__btn-usages">
+                     <span v-for="theSample in btnSamples" :key="theSample.variant"><code>{{ theSample.variant }}</code> {{ theSample.usage }}</span>
+                  </div>
+                  <p class="m-0 mt-3 mb-2 text-sm text-foreground-muted"><code>outline</code>: le contour et le libellé dans la couleur de la variante, pour une seconde action du même sens à côté d'un bouton plein</p>
+                  <div class="flex flex-wrap items-center gap-2">
+                     <ez-btn v-for="theSample in btnSamples" :key="theSample.variant" :variant="theSample.variant" :icon="theSample.icon" :label="theSample.label" outline />
+                  </div>
+                  <p class="m-0 mt-3 mb-2 text-sm text-foreground-muted"><code>pill</code>: bouts arrondis et majuscules, pour l'en-tête d'une page</p>
+                  <div class="flex flex-wrap items-center gap-2">
+                     <ez-btn variant="positive" icon="check" label="Sauvegarder" pill />
+                     <ez-btn variant="primary" icon="edit" label="Modifier" pill />
+                     <ez-btn variant="primary" icon="edit" label="Modifier" pill outline />
+                  </div>
+                  <p class="m-0 mt-3 mb-2 text-sm text-foreground-muted">Icône seule (<code>aria-label</code> obligatoire), désactivé, chargement, <code>size="sm"</code></p>
+                  <div class="flex flex-wrap items-center gap-2">
                      <ez-btn icon="more" aria-label="Plus d'actions" />
-                     <ez-btn variant="primary" label="Chargement" loading />
-                     <ez-btn label="Désactivé" disabled />
-                     <ez-btn size="sm" label="Petit" />
+                     <ez-btn variant="primary" icon="edit" aria-label="Modifier" outline />
+                     <ez-btn variant="primary" icon="edit" label="Modifier" disabled />
+                     <ez-btn variant="primary" icon="edit" label="Modifier" disabled outline />
+                     <ez-btn variant="positive" label="Sauvegarder" loading />
+                     <ez-btn variant="primary" label="Modifier" loading outline />
+                     <ez-btn size="sm" icon="download" label="Télécharger" />
+                     <ez-btn size="sm" variant="primary" label="Modifier" outline />
+                  </div>
+                  <p class="m-0 mt-3 mb-2 text-sm text-foreground-muted"><code>as="a"</code> avec <code>href</code>: un lien qui a l'allure d'un bouton; mise en situation dans un pied de carte</p>
+                  <div class="flex flex-wrap items-center justify-end gap-2">
+                     <ez-btn as="a" href="#" variant="flat" icon="eye" label="Aperçu (lien)" />
+                     <ez-btn variant="danger" icon="delete" label="Supprimer" />
+                     <ez-btn variant="primary" outline label="Enregistrer le brouillon" />
+                     <ez-btn variant="primary" icon="send" label="Envoyer" />
                   </div>
                </ez-card>
                <ez-card title="ez-badge" toc-id="actions-badge">
@@ -161,6 +187,14 @@ const colorTokens = [
    'warning', 'surface-warning', 'info', 'surface-info',
 ]
 const textSizes = ['xs', 'sm', 'base', 'lg', 'xl', '2xl']
+/** ez-btn's variants, as in the retained mockup (variantes-du-bouton v001) */
+const btnSamples = [
+   { variant: 'positive', usage: 'action principale de la page', label: 'Sauvegarder', icon: 'check' },
+   { variant: 'primary', usage: 'action d’une zone', label: 'Modifier', icon: 'edit' },
+   { variant: 'secondary', usage: 'par défaut', label: 'Télécharger', icon: 'download' },
+   { variant: 'flat', usage: 'faible emphase', label: 'Voir le détail', icon: 'eye' },
+   { variant: 'danger', usage: 'destructif', label: 'Supprimer', icon: 'delete' },
+] as const
 const tones = ['neutral', 'info', 'success', 'warning', 'danger', 'action'] as const
 const languages = [{ label: 'Français', value: 'fr' }, { label: 'English', value: 'en' }]
 
@@ -178,6 +212,15 @@ const rows = makeFolders(4)
 </script>
 
 <style scoped>
+.gallery__btn-usages {
+   display: flex;
+   flex-wrap: wrap;
+   column-gap: var(--space-gap-md);
+   margin-top: var(--space-gap-sm);
+   font-size: var(--text-xs);
+   color: var(--color-foreground-muted);
+}
+
 .gallery__swatches {
    display: grid;
    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
