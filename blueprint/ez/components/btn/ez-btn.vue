@@ -1,9 +1,12 @@
 <template>
-   <button
+   <component
+      :is="as"
       class="ez-btn"
-      :class="[`ez-btn--${variant}`, `ez-btn--${size}`, { 'ez-btn--block': block, 'ez-btn--icon-only': isIconOnly, 'ez-btn--pill': pill }]"
-      :type="type"
-      :disabled="disabled || loading"
+      :href="href"
+      :class="[`ez-btn--${variant}`, `ez-btn--${size}`, { 'ez-btn--block': block, 'ez-btn--icon-only': isIconOnly, 'ez-btn--pill': pill, 'ez-btn--outline': outline }]"
+      :type="isNativeButton ? type : undefined"
+      :disabled="isNativeButton ? isInactive : undefined"
+      :aria-disabled="!isNativeButton && isInactive ? true : undefined"
       :aria-busy="loading || undefined"
       :aria-label="isIconOnly ? ariaLabel : undefined"
       :title="isIconOnly ? ariaLabel : undefined"
@@ -14,13 +17,12 @@
          <slot>{{ label }}</slot>
       </span>
       <ez-icon v-if="iconRight" :name="iconRight" :size="size === 'sm' ? 16 : 18" />
-   </button>
+   </component>
 </template>
 
 <script setup lang="ts">
 import { computed, useSlots } from 'vue'
-import EzIcon from '../icon/ez-icon.vue'
-import type { IconName } from '../../icons'
+import type { IconName } from '@ez'
 
 const props = withDefaults(defineProps<{
    label?: string
@@ -28,6 +30,8 @@ const props = withDefaults(defineProps<{
    iconRight?: IconName
    /** positive: the main action of a page (create, save) · primary: the main action of a zone · secondary: default · flat: low emphasis · danger: destructive */
    variant?: 'positive' | 'primary' | 'secondary' | 'flat' | 'danger'
+   /** No fill, the outline and the label in the variant's color: a second action of the same meaning beside a filled one (danger is always outlined) */
+   outline?: boolean
    /** Rounded ends and uppercase label: the actions of a page header */
    pill?: boolean
    size?: 'md' | 'sm'
@@ -37,7 +41,12 @@ const props = withDefaults(defineProps<{
    type?: 'button' | 'submit' | 'reset'
    /** Required for icon-only buttons (shown as tooltip) */
    ariaLabel?: string
+   /** Renders as another element or component with the same look (`a`, `router-link`) */
+   as?: string | object
+   /** With as="a": where the link goes */
+   href?: string
 }>(), {
+   as: 'button',
    variant: 'secondary',
    size: 'md',
    type: 'button',
@@ -45,6 +54,8 @@ const props = withDefaults(defineProps<{
 
 const theSlots = useSlots()
 const isIconOnly = computed(() => !props.label && !theSlots.default && !!props.icon)
+const isNativeButton = computed(() => props.as === 'button')
+const isInactive = computed(() => props.disabled || props.loading)
 </script>
 
 <style scoped>
@@ -65,6 +76,11 @@ const isIconOnly = computed(() => !props.label && !theSlots.default && !!props.i
    --ez-btn-color: var(--color-foreground);
    --ez-btn-hover: var(--ez-btn-background);
 
+   /* The variant's tone, read by outline: its border, its label, its hover fill */
+   --ez-btn-tone: var(--color-border-strong);
+   --ez-btn-tone-color: var(--color-foreground);
+   --ez-btn-tone-surface: color-mix(in srgb, var(--color-foreground) 4%, var(--color-surface));
+
    display: inline-flex;
    align-items: center;
    justify-content: center;
@@ -82,11 +98,14 @@ const isIconOnly = computed(() => !props.label && !theSlots.default && !!props.i
    cursor: pointer;
    transition: background-color 120ms, border-color 120ms, color 120ms;
 
-   &:hover:not(:disabled) {
+   text-decoration: none;
+
+   &:hover:not(:disabled, [aria-disabled]) {
       background: var(--ez-btn-hover);
    }
 
-   &:disabled {
+   &:disabled,
+   &[aria-disabled] {
       opacity: 0.55;
       cursor: not-allowed;
    }
@@ -124,12 +143,18 @@ const isIconOnly = computed(() => !props.label && !theSlots.default && !!props.i
    --ez-btn-background: var(--color-positive);
    --ez-btn-color: var(--color-foreground-inverse);
    --ez-btn-hover: var(--color-foreground-positive);
+   --ez-btn-tone: var(--color-positive);
+   --ez-btn-tone-color: var(--color-foreground-positive);
+   --ez-btn-tone-surface: var(--color-surface-positive);
 }
 
 .ez-btn--primary {
    --ez-btn-background: var(--color-accent);
    --ez-btn-color: var(--color-accent-foreground);
    --ez-btn-hover: color-mix(in srgb, var(--color-accent) 85%, var(--color-foreground));
+   --ez-btn-tone: var(--color-accent);
+   --ez-btn-tone-color: var(--color-foreground-accent);
+   --ez-btn-tone-surface: var(--color-surface-accent);
 }
 
 .ez-btn--secondary {
@@ -141,6 +166,9 @@ const isIconOnly = computed(() => !props.label && !theSlots.default && !!props.i
    --ez-btn-background: transparent;
    --ez-btn-color: var(--color-accent);
    --ez-btn-hover: var(--color-surface-accent);
+   --ez-btn-tone: var(--color-accent);
+   --ez-btn-tone-color: var(--color-accent);
+   --ez-btn-tone-surface: var(--color-surface-accent);
 }
 
 /* Outlined, as in production: a destructive action never looks like the main one */
@@ -148,6 +176,17 @@ const isIconOnly = computed(() => !props.label && !theSlots.default && !!props.i
    --ez-btn-border: var(--color-negative);
    --ez-btn-color: var(--color-negative);
    --ez-btn-hover: var(--color-surface-negative);
+   --ez-btn-tone: var(--color-negative);
+   --ez-btn-tone-color: var(--color-negative);
+   --ez-btn-tone-surface: var(--color-surface-negative);
+}
+
+/* After the variants: it reads their tone and replaces their fill */
+.ez-btn--outline {
+   --ez-btn-background: transparent;
+   --ez-btn-border: var(--ez-btn-tone);
+   --ez-btn-color: var(--ez-btn-tone-color);
+   --ez-btn-hover: var(--ez-btn-tone-surface);
 }
 
 .ez-btn__spinner {

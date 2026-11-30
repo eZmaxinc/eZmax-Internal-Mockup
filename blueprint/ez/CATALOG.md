@@ -144,6 +144,7 @@ Réduit un contenu long sur téléphone (moins de 640 px): il garde le haut, fon
 
 ### `ez-dialog`
 - `v-model`, `title` (requis), `width`, `persistent`; slots `default`, `#actions`
+- L'allure de la prod: l'en-tête (titre, croix) et le pied (actions) sur une bande grise, séparés du corps blanc par un trait; coins `radius-xl`.
 - Se téléporte dans `body`. Sous 1024 px (téléphone, tablette), il monte du bas de l'écran, sur toute la largeur; `width` ne compte qu'au-dessus. Actions: annuler en `flat`, confirmer en `primary` (ou `danger`).
 
 ## Composants métier
@@ -216,6 +217,7 @@ Slots: `défaut`
 | `icon` | `IconName` |  |  |
 | `icon-right` | `IconName` |  |  |
 | `variant` | `positive` `primary` `secondary` `flat` `danger` | `'secondary'` | positive: the main action of a page (create, save) · primary: the main action of a zone · secondary: default · flat: low emphasis · danger: destructive |
+| `outline` | `boolean` |  | No fill, the outline and the label in the variant's color: a second action of the same meaning beside a filled one (danger is always outlined) |
 | `pill` | `boolean` |  | Rounded ends and uppercase label: the actions of a page header |
 | `size` | `md` `sm` | `'md'` |  |
 | `loading` | `boolean` |  |  |
@@ -223,6 +225,8 @@ Slots: `défaut`
 | `block` | `boolean` |  |  |
 | `type` | `button` `submit` `reset` | `'button'` |  |
 | `aria-label` | `string` |  | Required for icon-only buttons (shown as tooltip) |
+| `as` | `string \| object` | `'button'` | Renders as another element or component with the same look (`a`, `router-link`) |
+| `href` | `string` |  | With as="a": where the link goes |
 
 Slots: `défaut`
 
