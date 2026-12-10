@@ -64,7 +64,7 @@ const theInformations = computed<IInfoCategory[]>(() => [
    {
       name: 'property',
       title: gettext('Propriété'),
-      items: [{ key: 'address', label: gettext('Adresse'), value: props.inscription.address, col: 12 }],
+      items: [{ key: 'address', label: gettext('Adresse'), value: props.inscription.address, col: { xs: 12, lg: 6 } }],
       // Three framed groups side by side from md, their facts one under the other
       groups: [
          { name: 'classification', title: gettext('Classification'), col: { xs: 12, md: 4 }, items: tilesOf('classification', props.inscription.classification, 12) },
@@ -80,7 +80,7 @@ const theToDo = computed<IInfoCategory[]>(() => [
       name: 'to-do',
       title: gettext('À traiter'),
       items: [
-         ...statsOf('follow-up', props.inscription.followUp, { col: 12, isLink: true }),
+         ...statsOf('follow-up', props.inscription.followUp, { col: { xs: 12, sm: 6 }, isLink: true }),
          {
             key: 'validations',
             label: gettext('En attente de validation'),

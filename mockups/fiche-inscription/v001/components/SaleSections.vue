@@ -141,6 +141,6 @@ const theProtections = computed<IInfoCategory[]>(() => [
 ])
 
 const theBalance = computed<IInfoCategory[]>(() => [
-   { name: 'balance', items: statsOf('balance', [{ label: gettext('Sommaire des activités bancaires · Solde'), value: props.sale.balance }], { col: 12 }) },
+   { name: 'balance', items: statsOf('balance', [{ label: gettext('Sommaire des activités bancaires · Solde'), value: props.sale.balance }], { col: { xs: 12, sm: 6, lg: 4 } }) },
 ])
 </script>
