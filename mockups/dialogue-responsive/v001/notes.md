@@ -9,7 +9,6 @@ ez-dialog reçoit ses actions en données et change leur disposition en CSS quan
 - Bug primitive: sur téléphone, le corps de « Créer des documents » déborde à l'horizontale (hors de cette tâche).
 
 ## Questions ouvertes
-- La liste de requêtes de conteneur (`@container a (…), b (…)`) marche dans Chromium; à vérifier dans Safari et Firefox avant de l'apporter dans l'app.
 - Empiler ou menu: laquelle par défaut? (le menu cache des actions, l'empilement prend de la hauteur dans une feuille déjà haute).
 - « Ajouter des modèles eZsign » a deux boutons pleins: laquelle est l'action principale, Importer ou Normaliser les rôles?
 - « Envoyer le dossier »: « Enregistrer comme brouillon » est-il une autre action (bouton visible) ou une autre façon d'envoyer (dans le bouton divisé)?

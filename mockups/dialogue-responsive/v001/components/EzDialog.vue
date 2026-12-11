@@ -355,8 +355,72 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
    text-transform: uppercase;
 }
 
-/* Narrow footer (a phone, or a narrow dialog): two buttons under 400 px, three under 600 px. One button is never narrow */
-@container ez-dialog-footer-2 (width < calc(theme(--breakpoint-sm) * 2 / 3)), ez-dialog-footer-3 (width < theme(--breakpoint-sm)) {
+/* Narrow footer (a phone, or a narrow dialog): two buttons under 400 px, three under 600 px. One button is never narrow.
+   Two blocks with the same rules: a list of conditions in one @container (« a (…), b (…) ») is not read by every browser */
+@container ez-dialog-footer-2 (width < calc(theme(--breakpoint-sm) * 2 / 3)) {
+   .ez-dialog__footer:not(.ez-dialog__footer--none) .ez-dialog__wide-only {
+      display: none;
+   }
+
+   .ez-dialog__footer:not(.ez-dialog__footer--none) .ez-dialog__narrow-only {
+      display: flex;
+   }
+
+   /* As wide as the footer: left to its content, a row of buttons would run out on the left */
+   .ez-dialog__footer:not(.ez-dialog__footer--none) .ez-dialog__actions {
+      width: 100%;
+   }
+
+   /* Stack: as wide as the footer, one under the other, the primary at the bottom under the thumb */
+   .ez-dialog__footer--stack .ez-dialog__actions {
+      flex-direction: column;
+      align-items: stretch;
+   }
+
+   .ez-dialog__footer--stack .ez-dialog__actions > .ez-btn-dropdown {
+      display: flex;
+   }
+
+   .ez-dialog__footer--stack .ez-dialog__actions :deep(.ez-btn-dropdown__main),
+   .ez-dialog__footer--stack .ez-dialog__actions > .ez-btn-dropdown:not(.ez-btn-dropdown--split) :deep(.ez-btn) {
+      flex: 1 1 0;
+      min-width: 0;
+   }
+
+   /* A label still too long wraps under itself, centered with its icon */
+   .ez-dialog__footer--stack .ez-dialog__actions :deep(.ez-btn.ez-btn) {
+      height: auto;
+      min-height: var(--ez-btn-height);
+      padding-block: var(--space-gap-sm);
+      white-space: normal;
+      line-height: 1.25;
+   }
+
+   .ez-dialog__footer--stack .ez-dialog__actions :deep(.ez-btn__label) {
+      min-width: 0;
+      text-align: center;
+      text-wrap: balance;
+   }
+
+   /* Menu: one line, « … », cancel, then the primary takes the rest, its label ending in « … » rather than overflow */
+   .ez-dialog__footer--menu .ez-dialog__actions {
+      flex-wrap: nowrap;
+   }
+
+   .ez-dialog__footer--menu .ez-dialog__primary,
+   .ez-dialog__footer--menu .ez-dialog__actions :deep(.ez-btn-dropdown__main) {
+      flex: 1 1 0;
+      min-width: 0;
+   }
+
+   .ez-dialog__footer--menu .ez-dialog__primary :deep(.ez-btn__label) {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+   }
+}
+
+@container ez-dialog-footer-3 (width < theme(--breakpoint-sm)) {
    .ez-dialog__footer:not(.ez-dialog__footer--none) .ez-dialog__wide-only {
       display: none;
    }
