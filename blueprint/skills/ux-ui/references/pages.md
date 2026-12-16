@@ -24,7 +24,7 @@
 | Danger (rouge) | refusé, expiré, suppression |
 | Info (bleu) | messages neutres importants |
 
-- Jamais un hex ni une couleur inventée: les tokens (`ez-tokens.css`, copié d'ez-proto) ou les variables Quasar qui y correspondent.
+- Jamais un hex ni une couleur inventée: les tokens (`ez-tokens.css`, copié d'ez-mockup) ou les variables Quasar qui y correspondent.
 - Le statut d'un objet se lit d'un coup d'œil: un badge, la même couleur pour le même sens partout.
 - Le thème sombre suit les mêmes noms; ne jamais tester le thème dans un composant.
 
@@ -42,4 +42,3 @@
 
 - Chaque changement d'état visible a sa micro-animation: 80 à 150 ms, la sortie plus rapide que l'entrée, un fondu ou un glissement de 4 px.
 - Jamais de rebond, de zoom depuis zéro, ni de cascade. Une icône qui n'est pas un chevron ne tourne pas.
-- Toujours `@media (prefers-reduced-motion: reduce)`.

@@ -1,6 +1,6 @@
 # Dialogues
 
-Exploré dans ez-proto, tâche `dialogue-responsive` (v001): les captures de la prod où le pied casse, et la solution.
+Exploré dans ez-mockup, tâche `dialogue-responsive` (v001): les captures de la prod où le pied casse, et la solution.
 
 ## Avant d'ouvrir un dialogue
 
@@ -33,11 +33,11 @@ Sous 1024 px, le dialogue **monte du bas de l'écran**, pleine largeur: c'est la
 
 Le pied change de disposition **quand il est trop étroit pour ses boutons**: chaque bouton compte pour un tiers du point de rupture `sm`, donc moins de 400 px pour deux boutons, moins de 600 px pour trois. Un seul bouton ne change jamais. Ça vaut sur téléphone comme dans un dialogue étroit sur grand écran: un « Annuler · Supprimer » reste sur une ligne dans un petit dialogue. Il ne mesure pas ses boutons: c'est la règle des libellés (trois mots au plus, `libelles.md`) qui garantit qu'un bouton tient dans son tiers. En CSS seulement, une requête de conteneur nommée selon le nombre de boutons (`container-name: ez-dialog-footer-2`, puis un bloc `@container ez-dialog-footer-2 (width < 400px)` et un bloc `@container ez-dialog-footer-3 (width < 600px)` avec les mêmes règles), sans JavaScript. Pas de liste `@container a (…), b (…)`: tous les navigateurs ne la lisent pas, et le pied ne change plus du tout.
 
-- **Empiler** (par défaut): boutons pleine largeur, l'un sous l'autre, Annuler en haut et **l'action principale en bas**, sous le pouce.
-- **Menu** (en option, `overflow="menu"`, pour un dialogue déjà très haut): une seule ligne, le menu « … », Annuler, puis l'action principale qui prend le reste (son libellé finit par « … » s'il ne tient pas).
+- **Les boutons s'empilent**: pleine largeur, l'un sous l'autre, Annuler en haut et **l'action principale en bas**, sous le pouce. Deux secondaires ou plus: le « … » devient un bouton « Plus d'actions », aussi large que les autres.
+- C'est le seul mode retenu. Le menu sur une ligne (`overflow="menu"`), essayé dans `dialogue-responsive` v001, cache des actions et coupe le libellé de l'action principale: on ne s'en sert pas.
 - Un libellé plus long que la règle passe sur deux lignes, en dernier recours; au-dessus du seuil, les boutons passent à la ligne plutôt que de sortir du panneau.
 
-Le bouton divisé reste entier dans les deux cas: empilé, il prend la largeur, son chevron toujours à droite.
+Le bouton divisé reste entier: empilé, il prend la largeur, son chevron toujours à droite.
 
 Jamais: des boutons qui sortent du panneau, une icône qui passe au-dessus du libellé, deux boutons empilés de largeurs différentes.
 

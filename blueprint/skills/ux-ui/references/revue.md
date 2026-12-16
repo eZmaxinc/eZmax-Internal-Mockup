@@ -5,7 +5,7 @@ Pour une capture, un composant ou une page. Regarde à la largeur donnée, et im
 ## Passe en revue, dans l'ordre
 
 1. **L'action**: est-ce qu'on voit tout de suite quoi faire? Une seule action pleine par zone?
-2. **Les libellés**: verbe + nom, au plus 3 mots, sans répéter le titre (`libelles.md`).
+2. **Les libellés**: un verbe d'abord (un nom seulement s'il le faut), au plus 3 mots, sans répéter le titre, le mot du produit pour l'action (`libelles.md`).
 3. **Le débordement**: des boutons ou du texte qui sortent, se coupent, passent sous une icône? Au téléphone, qu'est-ce qui casse (`dialogues.md`)?
 4. **La structure**: la page suit-elle l'en-tête, 8/4, la colonne de droite en premier sous `md` (`pages.md`)?
 5. **Les couleurs et les statuts**: chaque couleur a-t-elle son sens? Un badge pour chaque statut?

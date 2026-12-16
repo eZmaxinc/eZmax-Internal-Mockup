@@ -56,7 +56,6 @@ Des micro-animations, toujours, jamais un film d'action: le mouvement aide à su
 - Court: 80 à 150 ms, la sortie plus rapide que l'entrée; `ease-out` en entrant.
 - Petit: un fondu, un glissement de 4 px depuis ce qui l'ouvre, un chevron qui tourne de 180°. Seulement l'opacité, le déplacement et les couleurs.
 - Jamais de rebond, de zoom depuis zéro, ni de séquence en cascade.
-- Toujours `@media (prefers-reduced-motion: reduce)`, qui coupe l'animation.
 - Référence: le menu de `ez-btn-dropdown` (mockup `bouton-menu-deroulant`).
 
 ## Do / don't
