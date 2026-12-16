@@ -91,7 +91,7 @@ export const scenarios = defineScenarios({
             info: gettext('Les signataires recevront un courriel et un texto.'),
             actions: [
                { key: 'cancel', label: gettext('Annuler'), role: 'cancel' },
-               { key: 'draft', label: gettext('Enregistrer le brouillon'), icon: 'edit' },
+               { key: 'draft', label: gettext('Sauvegarder le brouillon'), icon: 'edit' },
                { key: 'test', label: gettext('M\'envoyer un courriel de test'), icon: 'mail', role: 'alternative' },
                { key: 'later', label: gettext('Planifier l\'envoi'), icon: 'clock', role: 'alternative' },
                { key: 'send', label: gettext('Envoyer aux signataires'), icon: 'send', role: 'primary' },

@@ -1,17 +1,17 @@
 # Copier les skills dans le mono
 
-ez-proto est **la source** des skills UX/UI, comme des tokens (`blueprint/tokens/COPY.md`). Le mono en garde une copie pour Cursor, qu'on ne modifie jamais là-bas: un changement se fait ici, se valide dans un mockup s'il y a lieu, puis se recopie.
+ez-mockup est **la source** des skills UX/UI, comme des tokens (`blueprint/tokens/COPY.md`). Le mono en garde une copie pour Cursor, qu'on ne modifie jamais là-bas: un changement se fait ici, se valide dans un mockup s'il y a lieu, puis se recopie.
 
 ## Ce qui se copie
 
-| Source (ez-proto) | Copie (mono) |
+| Source (ez-mockup) | Copie (mono) |
 |---|---|
 | `blueprint/skills/ux-ui/` (le dossier au complet) | `.cursor/skills/ux-ui/` |
 
 ## Procédure
 
 1. Copier le dossier tel quel dans le mono, à la racine du dépôt: `.cursor/skills/ux-ui/SKILL.md` et `references/`.
-2. Dans le commit ou la PR du mono, noter le commit d'ez-proto copié.
+2. Dans le commit ou la PR du mono, noter le commit d'ez-mockup copié.
 3. Ajouter une ligne au tableau ci-dessous.
 
 ## D'où viennent les règles
@@ -22,6 +22,6 @@ ez-proto est **la source** des skills UX/UI, comme des tokens (`blueprint/tokens
 
 ## Copies faites
 
-| Date | Commit ez-proto | Par | PR / commit du mono |
+| Date | Commit ez-mockup | Par | PR / commit du mono |
 |---|---|---|---|
 | — | — | — | Jamais copié |
